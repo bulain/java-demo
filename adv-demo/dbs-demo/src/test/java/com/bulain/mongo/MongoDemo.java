@@ -1,14 +1,14 @@
 package com.bulain.mongo;
 
-import com.mongodb.Block;
-import com.mongodb.MongoClient;
 import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCursor;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.*;
 import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.result.UpdateResult;
-import org.apache.commons.lang.math.RandomUtils;
+import org.apache.commons.lang3.RandomUtils;
 import org.bson.Document;
 import org.junit.jupiter.api.Test;
 
@@ -30,7 +30,7 @@ public class MongoDemo {
 
     @Test
     public void testDatabase() {
-        MongoClient mongoClient = new MongoClient();
+        MongoClient mongoClient = MongoClients.create();
         MongoDatabase database = mongoClient.getDatabase("mydb");
         String name = database.getName();
         System.out.println(name);
@@ -40,7 +40,7 @@ public class MongoDemo {
     @Test
     public void testCollection() {
         
-        MongoClient mongoClient = new MongoClient();
+        MongoClient mongoClient = MongoClients.create();
         MongoDatabase database = mongoClient.getDatabase("mydb");
         MongoCollection<Document> collection = database.getCollection("mycoll");
         
@@ -48,8 +48,8 @@ public class MongoDemo {
         for (int i = 0; i < 10000; i++) {
             List<WriteModel<Document>> writes = new ArrayList<WriteModel<Document>>();
             for (int j = 0; j < 1000; j++) {
-                Document document = new Document("_id", i * 1000 + j).append("F1", RandomUtils.nextInt() % 1000)
-                        .append("F2", RandomUtils.nextInt() % 100).append("F3", RandomUtils.nextDouble() % 1000)
+                Document document = new Document("_id", i * 1000 + j).append("F1", RandomUtils.nextInt(0, 1000))
+                        .append("F2", RandomUtils.nextInt(0, 100)).append("F3", RandomUtils.nextDouble() % 1000)
                         .append("F4", RandomUtils.nextDouble() % 1000);
                 writes.add(new InsertOneModel<Document>(document));
             }
@@ -65,7 +65,7 @@ public class MongoDemo {
     public void testDemo() {
 
         // connect to the local database server
-        MongoClient mongoClient = new MongoClient();
+        MongoClient mongoClient = MongoClients.create();
 
         // get handle to "mydb" database
         MongoDatabase database = mongoClient.getDatabase("mydb");
@@ -92,7 +92,7 @@ public class MongoDemo {
             documents.add(new Document("i", i));
         }
         collection.insertMany(documents);
-        System.out.println("total # of documents after inserting 100 small ones (should be 101) " + collection.count());
+        System.out.println("total # of documents after inserting 100 small ones (should be 101) " + collection.countDocuments());
 
         // find first
         myDoc = collection.find().first();
@@ -143,11 +143,8 @@ public class MongoDemo {
         System.out.println(myDoc.toJson());
 
         // now use a range query to get a larger subset
-        Block<Document> printBlock = new Block<Document>() {
-            @Override
-            public void apply(final Document document) {
-                System.out.println(document.toJson());
-            }
+        java.util.function.Consumer<Document> printBlock = document -> {
+            System.out.println(document.toJson());
         };
         collection.find(gt("i", 50)).forEach(printBlock);
 
