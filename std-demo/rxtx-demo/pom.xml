@@ -18,13 +18,5 @@
         <maven.compiler.source>17</maven.compiler.source>
     </properties>
 
-    <dependencies>
-        <dependency>
-            <groupId>org.bidib.jbidib</groupId>
-            <artifactId>jbidibc-rxtx-2.2</artifactId>
-            <version>1.6.0</version>
-        </dependency>
-
-    </dependencies>
 
 </project>

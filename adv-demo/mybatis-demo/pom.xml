@@ -32,17 +32,7 @@
             <artifactId>mybatis-spring</artifactId>
             <version>4.1.0</version>
         </dependency>
-        <dependency>
-            <groupId>org.mybatis</groupId>
-            <artifactId>mybatis-migrations</artifactId>
-            <version>3.6.0</version>
-        </dependency>
         
-         <!-- commons -->
-        <dependency>
-            <groupId>commons-collections</groupId>
-            <artifactId>commons-collections</artifactId>
-        </dependency>
         
         <!-- spring -->
         <dependency>
@@ -79,10 +69,6 @@
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
         </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>log4j-over-slf4j</artifactId>
-        </dependency>
         
 		<!-- test -->
         <dependency>
@@ -93,12 +79,6 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.dbunit</groupId>
-            <artifactId>dbunit</artifactId>
-            <version>2.7.3</version>
             <scope>test</scope>
         </dependency>
 

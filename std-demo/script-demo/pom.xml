@@ -20,11 +20,6 @@
 
     <dependencies>
     
-        <!-- commons-io -->
-        <dependency>
-            <groupId>commons-io</groupId>
-            <artifactId>commons-io</artifactId>
-        </dependency>
         
         <!-- jslint4java -->
         <dependency>
@@ -49,7 +44,7 @@
         <dependency>
             <groupId>org.mvel</groupId>
             <artifactId>mvel2</artifactId>
-            <version>2.4.14.Final</version>
+            <version>2.5.2.Final</version>
         </dependency>
         
         <!-- ognl -->
@@ -57,11 +52,6 @@
             <groupId>ognl</groupId>
             <artifactId>ognl</artifactId>
             <version>3.4.19</version>
-        </dependency>
-        <dependency>
-            <groupId>org.javassist</groupId>
-            <artifactId>javassist</artifactId>
-            <version>3.29.2-GA</version>
         </dependency>
         
         <!-- aviator -->
